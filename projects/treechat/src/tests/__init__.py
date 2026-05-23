@@ -1,1 +1,0 @@
-# Treechat CLI Tests
