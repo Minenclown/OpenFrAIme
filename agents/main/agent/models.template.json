@@ -1,0 +1,146 @@
+{
+  "providers": {
+    "ollama": {
+      "baseUrl": "TEMPLATE_VALUE",
+      "apiKey": "TEMPLATE_VALUE",
+      "api": "TEMPLATE_VALUE",
+      "models": [
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "params": {
+            "num_ctx": "TEMPLATE_VALUE"
+          }
+        },
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "params": {
+            "num_ctx": "TEMPLATE_VALUE"
+          }
+        },
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE",
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "params": {
+            "num_ctx": "TEMPLATE_VALUE"
+          }
+        }
+      ]
+    },
+    "codex": {
+      "baseUrl": "TEMPLATE_VALUE",
+      "apiKey": "TEMPLATE_VALUE",
+      "auth": "TEMPLATE_VALUE",
+      "api": "TEMPLATE_VALUE",
+      "models": [
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE",
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "compat": {
+            "supportsReasoningEffort": "TEMPLATE_VALUE",
+            "supportsUsageInStreaming": "TEMPLATE_VALUE"
+          }
+        },
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE",
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "compat": {
+            "supportsReasoningEffort": "TEMPLATE_VALUE",
+            "supportsUsageInStreaming": "TEMPLATE_VALUE"
+          }
+        },
+        {
+          "id": "TEMPLATE_VALUE",
+          "name": "TEMPLATE_VALUE",
+          "api": "TEMPLATE_VALUE",
+          "reasoning": "TEMPLATE_VALUE",
+          "input": [
+            "TEMPLATE_VALUE",
+            "TEMPLATE_VALUE"
+          ],
+          "cost": {
+            "input": "TEMPLATE_VALUE",
+            "output": "TEMPLATE_VALUE",
+            "cacheRead": "TEMPLATE_VALUE",
+            "cacheWrite": "TEMPLATE_VALUE"
+          },
+          "contextWindow": "TEMPLATE_VALUE",
+          "maxTokens": "TEMPLATE_VALUE",
+          "compat": {
+            "supportsReasoningEffort": "TEMPLATE_VALUE",
+            "supportsUsageInStreaming": "TEMPLATE_VALUE"
+          }
+        }
+      ]
+    }
+  }
+}

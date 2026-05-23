@@ -1,0 +1,2 @@
+[console_scripts]
+treechat = treechat.treechat:main

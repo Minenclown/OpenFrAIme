@@ -1,0 +1,26 @@
+# OpenFraime Git Ignore
+# Secrets and State
+.env
+**/sessions/
+**/*.sqlite*
+**/*.sqlite-shm
+**/*.sqlite-wal
+credentials/
+memory/
+logs/
+identity/
+tasks/
+media/
+telegram/
+venv-img/
+
+# State files (Exclude all JSON except templates)
+**/*.json
+!**/*.template.json
+
+# OS and IDE
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+{
+  "last_audit": "TEMPLATE_VALUE",
+  "last_fullscan": "TEMPLATE_VALUE",
+  "files_checked_normal": "TEMPLATE_VALUE",
+  "files_checked_full": "TEMPLATE_VALUE",
+  "issues_found": "TEMPLATE_VALUE",
+  "pending_lumen_decisions": "TEMPLATE_VALUE",
+  "note": "TEMPLATE_VALUE"
+}

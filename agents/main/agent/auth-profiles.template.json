@@ -1,0 +1,10 @@
+{
+  "version": "TEMPLATE_VALUE",
+  "profiles": {
+    "ollama:default": {
+      "type": "TEMPLATE_VALUE",
+      "provider": "TEMPLATE_VALUE",
+      "key": "TEMPLATE_VALUE"
+    }
+  }
+}

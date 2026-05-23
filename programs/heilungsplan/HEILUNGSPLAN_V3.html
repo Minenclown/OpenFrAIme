@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heilungsplan - Gesundheitsplan</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 8pt;
+            line-height: 1.4;
+            color: #374151;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+        
+        /* ============================================
+           SEITENLAYOUT
+           ============================================ */
+        
+        .page {
+            width: 186mm;
+            min-height: 277mm;
+            padding: 12mm 10mm;
+            margin: 0 auto;
+            background: #fff;
+            position: relative;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        /* ============================================
+           HEADER
+           ============================================ */
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        
+        .header-title {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #1f2937;
+            margin: 0 0 5px 0;
+        }
+        
+        .header-subtitle {
+            font-size: 10pt;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .header-date {
+            font-size: 8pt;
+            color: #9ca3af;
+            margin-top: 5px;
+        }
+        
+        /* ============================================
+           SECTION TITLES
+           ============================================ */
+        
+        .section-title {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #1f2937;
+            margin: 12px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        
+        .section-number {
+            color: #8b5cf6;
+        }
+        
+        /* ============================================
+           CONNECTION PARAGRAPHS
+           ============================================ */
+        
+        .connection-paragraph {
+            font-size: 7pt;
+            color: #6b7280;
+            font-style: italic;
+            margin: 6px 0 10px 0;
+            padding-left: 10px;
+            border-left: 3px solid #e5e7eb;
+        }
+        
+        /* ============================================
+           BLOOD VALUES TABLE
+           ============================================ */
+        
+        .blood-values-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+            margin: 8px 0;
+        }
+        
+        .blood-values-table th {
+            background: #f3f4f6;
+            padding: 6px 8px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #d1d5db;
+            font-size: 8pt;
+        }
+        
+        .blood-values-table td {
+            padding: 6px 8px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 8pt;
+        }
+        
+        .blood-values-table .param-name {
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        .blood-values-table .param-value {
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        
+        .blood-values-table .param-target {
+            font-size: 7pt;
+            color: #6b7280;
+        }
+        
+        .trend-up {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        
+        .trend-down {
+            color: #16a34a;
+            font-weight: bold;
+        }
+        
+        .trend-stable {
+            color: #ca8a04;
+            font-weight: bold;
+        }
+        
+        /* ============================================
+           PARAMETER CARDS (2-column grid)
+           ============================================ */
+        
+        .params-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        
+        .param-card {
+            background: white;
+            border-radius: 6px;
+            padding: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            page-break-inside: avoid;
+            font-size: 7pt;
+        }
+        
+        .param-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .param-name {
+            font-size: 9pt;
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        .param-value {
+            font-size: 11pt;
+            font-weight: bold;
+        }
+        
+        .param-value.bad {
+            color: #dc2626;
+        }
+        
+        .param-value.good {
+            color: #16a34a;
+        }
+        
+        .param-section {
+            margin-top: 5px;
+        }
+        
+        .param-section-title {
+            font-size: 6pt;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        
+        .param-section-content {
+            font-size: 7pt;
+            color: #374151;
+            line-height: 1.3;
+        }
+        
+        .param-section-content ul {
+            margin: 2px 0;
+            padding-left: 12px;
+        }
+        
+        .param-section-content li {
+            margin: 1px 0;
+        }
+        
+        /* ============================================
+           NEW CSS CLASSES FOR EXPANDED NUTRITION
+           ============================================ */
+        
+        .sub-section {
+            font-size: 8pt;
+            font-weight: bold;
+            color: #059669;
+            margin: 10px 0 4px 0;
+            padding-bottom: 2px;
+            border-bottom: 1px dashed #059669;
+        }
+        
+        .food-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 6.5pt;
+            margin: 4px 0 8px 0;
+        }
+        
+        .food-table th {
+            background: #f0fdf4;
+            padding: 3px 5px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 1px solid #059669;
+            color: #059669;
+        }
+        
+        .food-table td {
+            padding: 2px 5px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+        
+        .food-table td:first-child {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .food-table .param-tag {
+            display: inline-block;
+            font-size: 5pt;
+            padding: 1px 3px;
+            border-radius: 2px;
+            margin: 1px;
+        }
+        
+        .tag-ldl { background: #fee2e2; color: #991b1b; }
+        .tag-hdl { background: #dbeafe; color: #1e40af; }
+        .tag-hba1c { background: #fef3c7; color: #92400e; }
+        .tag-b12 { background: #f3e8ff; color: #7c3aed; }
+        .tag-rdw { background: #d1fae5; color: #065f46; }
+        
+        .tip-box {
+            background: #eff6ff;
+            border: 1px solid #3b82f6;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 6.5pt;
+            margin: 6px 0;
+            color: #1e40af;
+        }
+        
+        .tip-box::before {
+            content: "💡 ";
+        }
+        
+        .sugar-list {
+            columns: 2;
+            column-gap: 15px;
+            font-size: 6.5pt;
+            padding-left: 15px;
+            margin: 4px 0;
+        }
+        
+        .sugar-list li {
+            margin: 2px 0;
+            break-inside: avoid;
+        }
+        
+        .omega-table td {
+            text-align: center;
+        }
+        
+        .omega-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .anti-inflammatory-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 15px;
+            font-size: 6.5pt;
+            list-style: none;
+            padding: 0;
+            margin: 4px 0;
+        }
+        
+        .anti-inflammatory-list li {
+            padding: 2px 0;
+        }
+        
+        .anti-inflammatory-list li::before {
+            content: "● ";
+            color: #059669;
+        }
+        
+        .meal-prep-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 6px 0;
+        }
+        
+        .meal-prep-box {
+            background: #f9fafb;
+            border-radius: 4px;
+            padding: 6px 8px;
+            font-size: 6.5pt;
+        }
+        
+        .meal-prep-box-title {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 3px;
+            font-size: 7pt;
+        }
+        
+        .meal-prep-box ul {
+            margin: 0;
+            padding-left: 12px;
+        }
+        
+        .meal-prep-box li {
+            margin: 1px 0;
+        }
+        
+        .day-meal-example {
+            font-size: 6pt;
+            line-height: 1.4;
+            color: #4b5563;
+        }
+        
+        .day-meal-example .meal {
+            margin: 2px 0;
+        }
+        
+        .day-meal-example .meal-time {
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        /* ============================================
+           NUTRITION GRID
+           ============================================ */
+        
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 8px 0;
+        }
+        
+        .nutrition-box {
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 7pt;
+        }
+        
+        .nutrition-box.avoid {
+            background: #fef2f2;
+            border-left: 3px solid #dc2626;
+        }
+        
+        .nutrition-box.recommend {
+            background: #f0fdf4;
+            border-left: 3px solid #16a34a;
+        }
+        
+        .nutrition-box-title {
+            font-size: 9pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .nutrition-box.avoid .nutrition-box-title {
+            color: #dc2626;
+        }
+        
+        .nutrition-box.recommend .nutrition-box-title {
+            color: #16a34a;
+        }
+        
+        .nutrition-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nutrition-list li {
+            padding: 2px 0;
+            padding-left: 14px;
+            position: relative;
+        }
+        
+        .nutrition-box.avoid .nutrition-list li::before {
+            content: "✗ ";
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+        }
+        
+        .nutrition-box.recommend .nutrition-list li::before {
+            content: "✓ ";
+            position: absolute;
+            left: 0;
+            color: #16a34a;
+        }
+        
+        /* ============================================
+           PHASE PLAN
+           ============================================ */
+        
+        .phase-container {
+            margin: 8px 0;
+        }
+        
+        .phase-box {
+            background: #f9fafb;
+            border-left: 3px solid #8b5cf6;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .phase-title {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+            font-size: 9pt;
+        }
+        
+        .phase-content {
+            font-size: 7pt;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        
+        .phase-content .supplement-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+        
+        .phase-content .supplement-name {
+            color: #374151;
+        }
+        
+        .phase-content .supplement-dose {
+            color: #6b7280;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           WEEKLY PLAN GRID
+           ============================================ */
+        
+        .week-grid-container {
+            margin: 8px 0;
+        }
+        
+        .week-grid {
+            display: grid;
+            grid-template-columns: 100px repeat(6, 1fr);
+            gap: 3px;
+            font-size: 7pt;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        
+        .week-header {
+            font-weight: 600;
+            color: #6b7280;
+            padding: 4px 2px;
+        }
+        
+        .week-header.supplement-col {
+            text-align: left;
+            padding-left: 5px;
+        }
+        
+        .week-cell {
+            padding: 5px 2px;
+            border-radius: 3px;
+            font-size: 8pt;
+        }
+        
+        .week-cell.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .week-cell.pause {
+            background: #f3f4f6;
+            color: #d1d5db;
+        }
+        
+        .supplement-name-cell {
+            text-align: left;
+            padding-left: 5px;
+            font-size: 7pt;
+            color: #374151;
+        }
+        
+        .week-legend {
+            font-size: 6pt;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        /* ============================================
+           DAILY PLAN
+           ============================================ */
+        
+        .day-plan-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        
+        .day-slot {
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 7pt;
+        }
+        
+        .day-icon {
+            font-size: 14pt;
+            margin-bottom: 3px;
+        }
+        
+        .day-title {
+            font-size: 8pt;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+        
+        .day-time {
+            font-size: 6pt;
+            color: #9ca3af;
+            margin-bottom: 5px;
+        }
+        
+        .day-content {
+            font-size: 6pt;
+            color: #4b5563;
+            text-align: left;
+            line-height: 1.4;
+        }
+        
+        .day-content .item {
+            padding: 1px 0;
+        }
+        
+        .day-content .phase-note {
+            font-size: 5pt;
+            color: #9ca3af;
+            font-style: italic;
+            margin-top: 3px;
+        }
+        
+        /* ============================================
+           ADDITIONAL VALUES TABLE
+           ============================================ */
+        
+        .additional-values-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7pt;
+            margin: 8px 0;
+        }
+        
+        .additional-values-table th {
+            background: #f3f4f6;
+            padding: 5px 8px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #d1d5db;
+        }
+        
+        .additional-values-table td {
+            padding: 4px 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .additional-values-table td:last-child {
+            color: #6b7280;
+            font-size: 6pt;
+        }
+        
+        /* ============================================
+           APPOINTMENT BOX
+           ============================================ */
+        
+        .appointment-box {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .appointment-row {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 9pt;
+        }
+        
+        .appointment-icon {
+            width: 25px;
+            font-size: 10pt;
+        }
+        
+        .appointment-label {
+            font-weight: 600;
+            color: #1f2937;
+            width: 90px;
+        }
+        
+        .appointment-value {
+            color: #374151;
+        }
+        
+        .appointment-goal {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #d1d5db;
+        }
+        
+        .appointment-prep {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #d1d5db;
+        }
+        
+        .appointment-prep-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 8pt;
+            margin-bottom: 5px;
+        }
+        
+        .appointment-prep-list {
+            font-size: 7pt;
+            color: #4b5563;
+            padding-left: 25px;
+        }
+        
+        .appointment-prep-list li {
+            margin: 2px 0;
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        
+        .footer {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #d1d5db;
+            text-align: center;
+            font-size: 6pt;
+            color: #9ca3af;
+        }
+        
+        .footer-version {
+            font-weight: 600;
+            color: #6b7280;
+        }
+        
+        .footer-warning {
+            color: #dc2626;
+            font-weight: 500;
+            margin-top: 3px;
+            font-size: 6pt;
+        }
+        
+        /* ============================================
+           FILLER CARD
+           ============================================ */
+        
+        .filler-card {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border: 2px dashed #8b5cf6;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        
+        .filler-icon {
+            font-size: 18pt;
+            margin-bottom: 5px;
+        }
+        
+        .filler-title {
+            font-weight: bold;
+            color: #5b21b6;
+            margin-bottom: 3px;
+            font-size: 8pt;
+        }
+        
+        .filler-text {
+            font-size: 6pt;
+            color: #6b7280;
+            line-height: 1.3;
+        }
+        
+        /* ============================================
+           DYNAMIC FILLER (Phase 2)
+           ============================================ */
+        
+        .dynamic-filler-block {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #fefefe;
+            border: 1px dashed #d1d5db;
+            border-radius: 4px;
+        }
+        
+        .dynamic-filler-header {
+            font-size: 7pt;
+            font-weight: bold;
+            color: #6b7280;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filler-item {
+            padding: 4px 6px;
+            margin: 4px 0;
+            border-radius: 3px;
+            font-size: 6.5pt;
+            line-height: 1.35;
+        }
+        
+        .filler-item.factoid {
+            background: #fffbeb;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .filler-item.tip {
+            background: #ecfdf5;
+            border-left: 3px solid #10b981;
+        }
+        
+        .filler-item.studie {
+            background: #f3e8ff;
+            border-left: 3px solid #8b5cf6;
+        }
+        
+        .filler-item.referenz {
+            background: #fef2f2;
+            border-left: 3px solid #ef4444;
+        }
+        
+        .filler-item.nahrwert {
+            background: #fff7ed;
+            border-left: 3px solid #f97316;
+        }
+        
+        .filler-quelle {
+            color: #6b7280;
+            font-size: 5.5pt;
+        }
+    </style>
+    
+    <style>
+    /* === PATIENTENFELD === */
+    .patient-field {
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+        color: #333;
+        padding: 12px 16px;
+        margin-bottom: 15px;
+        background: #fafafa;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .patient-label {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+    .patient-line {
+        display: inline-block;
+        border-bottom: 1px solid #333;
+        height: 20px;
+        min-width: 180px;
+    }
+    .patient-line-short {
+        display: inline-block;
+        border-bottom: 1px solid #333;
+        height: 20px;
+        min-width: 80px;
+    }
+    </style>
+</head>
+<body>
+
+<!-- ============================================
+     SEITE 1: HEADER + BLUTWERTE + WAS IST WAS
+     ============================================ -->
+<div class="page">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <h1 class="header-title">🩺 Ihr persönlicher Heilungsplan</h1>
+        <p class="header-subtitle">Gesundheitsplan basierend auf Ihren Laborwerten</p>
+        <p class="header-date">Erstellt: {{BERICHT_DATUM}} | Version 3.0</p>
+    </div>
+    
+    <!-- PATIENTENFELD -->
+    <div class="patient-field">
+        <span class="patient-label">Name:</span>
+        <span class="patient-line">{{PATIENT_NAME}}</span>
+        <span class="patient-label">Patienten-ID:</span>
+        <span class="patient-line-short">{{PATIENT_ID}}</span>
+    </div>
+    
+    <!-- TOPIC 1: BLUTWERTE AUF EINEN BLICK -->
+    <h2 class="section-title">
+        <span class="section-number">①</span> Blutwerte auf einen Blick
+    </h2>
+    
+    <table class="blood-values-table">
+        <thead>
+            <tr>
+                <th>LDL-Cholesterin</th>
+                <th>HDL-Cholesterin</th>
+                <th>HbA1c</th>
+                <th>Vitamin B12</th>
+                <th>RDW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="param-value">157<br><span class="param-name">mg/dl</span></td>
+                <td class="param-value">43<br><span class="param-name">mg/dl</span></td>
+                <td class="param-value">5,7<br><span class="param-name">%</span></td>
+                <td class="param-value">264<br><span class="param-name">pg/ml</span></td>
+                <td class="param-value">14,4<br><span class="param-name">%</span></td>
+            </tr>
+            <tr>
+                <td><span class="trend-up">↑</span> <span class="param-target">Ziel: &lt;130</span></td>
+                <td><span class="trend-down">↓</span> <span class="param-target">Ziel: &gt;50</span></td>
+                <td><span class="trend-stable">→</span> <span class="param-target">Ziel: &lt;5,5</span></td>
+                <td><span class="trend-stable">→</span> <span class="param-target">Ziel: &gt;400</span></td>
+                <td><span class="trend-stable">→</span> <span class="param-target">Ziel: &lt;14,0</span></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- VERBINDUNGSTEXT -->
+    <p class="connection-paragraph">
+        Basierend auf Ihren Blutwerten, schauen wir uns jetzt die Details an:
+    </p>
+    
+    <!-- TOPIC 2: WAS IST WAS? -->
+    <h2 class="section-title">
+        <span class="section-number">②</span> Was ist was?
+    </h2>
+    
+    <p class="param-section-content">
+        <strong>LDL-Cholesterin:</strong> Das "böse" Cholesterin. Hohe Werte führen zu Ablagerungen in den Gefäßen (Arteriosklerose) und erhöhen das Risiko für Herzinfarkt und Schlaganfall.
+    </p>
+    <p class="param-section-content">
+        <strong>HDL-Cholesterin:</strong> Das "gute" Cholesterin. Räumt überschüssiges Fett aus den Gefäßen und transportiert es zur Leber.
+    </p>
+    <p class="param-section-content">
+        <strong>HbA1c:</strong> Der Langzeit-Blutzucker. Zeigt den durchschnittlichen Blutzucker der letzten 3 Monate. Werte über 5,7% deuten auf Prädiabetes hin.
+    </p>
+    <p class="param-section-content">
+        <strong>Vitamin B12:</strong> Wichtig für Nervenfunktion und Blutbildung. Mangel kann zu Müdigkeit, Konzentrationsproblemen und Blutarmut führen.
+    </p>
+    <p class="param-section-content">
+        <strong>RDW:</strong> Zeigt die Größenvariation der roten Blutkörperchen. Hohe Werte deuten auf Nährstoffmangel hin (Eisen, B12, Folsäure).
+    </p>
+
+    <!-- DYNAMIC FILLER: Seite 1 - Blutwerte -->
+    <!-- DYNAMIC_FILLER_PLACEHOLDER seite="1" max_items="3" -->
+
+</div>
+<div class="page-break"></div>
+
+<!-- ============================================
+     SEITE 2: PARAMETER IM DETAIL
+     ============================================ -->
+<div class="page">
+    
+    <p class="connection-paragraph">
+        Nachdem Sie nun wissen, was Ihre Blutwerte bedeuten, hier die Details mit konkreten Handlungsempfehlungen:
+    </p>
+    
+    <h2 class="section-title">
+        <span class="section-number">③</span> Ihre Parameter im Detail
+    </h2>
+    
+    <div class="params-grid">
+        
+        <!-- LDL KARTE -->
+        <div class="param-card">
+            <div class="param-card-header">
+                <span class="param-name">LDL-Cholesterin</span>
+                <span class="param-value bad">157 mg/dl ↑</span>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">⚠️ Risiken</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Gefäßverkalkung (Arteriosklerose)</li>
+                        <li>Erhöhtes Herzinfarkt-Risiko</li>
+                        <li>Schlaganfall-Gefahr</li>
+                        <li>Durchblutungsstörungen</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🚨 Warnsignale</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Brustschmerzen bei Belastung</li>
+                        <li>Kurzatmigkeit</li>
+                        <li>Schwindel</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🥗 Top 5 Helfer</div>
+                <div class="param-section-content">
+                    <ol>
+                        <li>Lachs & fetter Fisch</li>
+                        <li>Walnüsse & Mandeln</li>
+                        <li>Olivenöl (nativ)</li>
+                        <li>Chiasamen & Leinsamen</li>
+                        <li>Haferflocken</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">💊 Supplements</div>
+                <div class="param-section-content">
+                    Omega-3 (2000mg), NAC (600mg), Q10 (100mg)
+                </div>
+            </div>
+        </div>
+        
+        <!-- B12 KARTE -->
+        <div class="param-card">
+            <div class="param-card-header">
+                <span class="param-name">Vitamin B12</span>
+                <span class="param-value bad">264 pg/ml →</span>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">⚠️ Risiken</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Müdigkeit & Erschöpfung</li>
+                        <li>Konzentrationsprobleme</li>
+                        <li>Blutarmut (Anämie)</li>
+                        <li>Nervenschäden</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🚨 Warnsignale</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Kribbeln in Händen/Füßen</li>
+                        <li>Blasse Haut</li>
+                        <li>Schwindel</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🥗 Top 5 Helfer</div>
+                <div class="param-section-content">
+                    <ol>
+                        <li>Rinderleber</li>
+                        <li>Eier (v.a. Eigelb)</li>
+                        <li>Sauerkraut</li>
+                        <li>Spinat & Grünkohl</li>
+                        <li>Hülsenfrüchte</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">💊 Supplements</div>
+                <div class="param-section-content">
+                    Methyl-B12 (1000mcg), B-Komplex
+                </div>
+            </div>
+        </div>
+        
+        <!-- HbA1c KARTE -->
+        <div class="param-card">
+            <div class="param-card-header">
+                <span class="param-name">HbA1c</span>
+                <span class="param-value bad">5,7 % →</span>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">⚠️ Risiken</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Prädiabetes (Vorstufe)</li>
+                        <li>Erhöhtes Diabetes-Risiko</li>
+                        <li>Gefäßschäden</li>
+                        <li>Energietiefs nach dem Essen</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🚨 Warnsignale</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Starker Durst</li>
+                        <li>Häufiges Wasserlassen</li>
+                        <li>Müdigkeit nach Kohlenhydraten</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🥗 Top 5 Helfer</div>
+                <div class="param-section-content">
+                    <ol>
+                        <li>Grünes Blattgemüse</li>
+                        <li>Zimt</li>
+                        <li>Chrom-reiche Lebensmittel</li>
+                        <li>Olivenöl</li>
+                        <li>Eiweißreiches Essen</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">💊 Supplements</div>
+                <div class="param-section-content">
+                    Chrom (200mcg), Alpha-Liponsäure
+                </div>
+            </div>
+        </div>
+        
+        <!-- HDL KARTE -->
+        <div class="param-card">
+            <div class="param-card-header">
+                <span class="param-name">HDL-Cholesterin</span>
+                <span class="param-value bad">43 mg/dl ↓</span>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">⚠️ Risiken</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Erhöhtes Herz-Kreislauf-Risiko</li>
+                        <li>Schlechtere Fett-Clearance</li>
+                        <li>Entzündungsneigung</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🚨 Warnsignale</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Meist keine spürbaren Symptome</li>
+                        <li>Oft mit Übergewicht verbunden</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🥗 Top 5 Helfer</div>
+                <div class="param-section-content">
+                    <ol>
+                        <li>Olivenöl</li>
+                        <li>Fetter Fisch (Lachs)</li>
+                        <li>Walnüsse</li>
+                        <li>Avocado</li>
+                        <li>Bewegung!</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">💊 Supplements</div>
+                <div class="param-section-content">
+                    Omega-3 (2000mg), Niacin (500mg)
+                </div>
+            </div>
+        </div>
+        
+        <!-- RDW KARTE -->
+        <div class="param-card">
+            <div class="param-card-header">
+                <span class="param-name">RDW</span>
+                <span class="param-value bad">14,4 % →</span>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">⚠️ Risiken</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Nährstoffmangel angezeigt</li>
+                        <li>Eventuell Eisen-/B12-Mangel</li>
+                        <li>Blutarmut-Gefahr</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🚨 Warnsignale</div>
+                <div class="param-section-content">
+                    <ul>
+                        <li>Müdigkeit</li>
+                        <li>Blässe</li>
+                        <li>Kurzatmigkeit bei Belastung</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">🥗 Top 5 Helfer</div>
+                <div class="param-section-content">
+                    <ol>
+                        <li>Rotes Fleisch (Eisen)</li>
+                        <li>Spinat (Eisen + Folsäure)</li>
+                        <li>Eier (B12)</li>
+                        <li>Hülsenfrüchte</li>
+                        <li>Kürbiskerne</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="param-section">
+                <div class="param-section-title">💊 Supplements</div>
+                <div class="param-section-content">
+                    Eisen (nur bei Mangel!), B12, Folsäure
+                </div>
+            </div>
+        </div>
+        
+        <!-- FÜLLER KARTE -->
+        <div class="filler-card">
+            <div class="filler-icon">💡</div>
+            <div class="filler-title">Zusatzlabor empfohlen</div>
+            <div class="filler-text">
+                Prüfen Sie bei Ihrem nächsten Termin:<br>
+                Triglyceride, Homocystein,<br>
+                Vitamin D, Ferritin, TSH
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- DYNAMIC FILLER: Seite 2 - Parameter Details -->
+    <!-- DYNAMIC_FILLER_PLACEHOLDER seite="2" max_items="3" -->
+
+</div>
+<div class="page-break"></div>
+
+<!-- ============================================
+     SEITE 3: ERNÄHRUNGSGRUNDLAGEN (ERWEITERT)
+     ============================================ -->
+<div class="page">
+    
+    <h2 class="section-title">
+        <span class="section-number">④</span> Ernährungsgrundlagen
+    </h2>
+    
+    <p class="connection-paragraph">
+        Basierend auf Ihren Parametern — so können Sie sich ernähren um Ihre Werte positiv zu beeinflussen:
+    </p>
+    
+    <!-- 1. PARAMETERGERECHTE SUPERFOODS -->
+    <div class="sub-section">1. Parametergerechte Superfoods</div>
+    
+    <table class="food-table">
+        <thead>
+            <tr>
+                <th>Lebensmittel</th>
+                <th>Wirkt auf</th>
+                <th>Warum</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Haferflocken</td>
+                <td><span class="param-tag tag-ldl">LDL ↓</span></td>
+                <td>Beta-Glucan senkt LDL-Cholesterin</td>
+            </tr>
+            <tr>
+                <td>Lachs / Makrele</td>
+                <td><span class="param-tag tag-hdl">HDL ↑</span> <span class="param-tag tag-rdw">RDW</span></td>
+                <td>Omega-3 Fettsäuren für Gefäße & Entzündung</td>
+            </tr>
+            <tr>
+                <td>Leinsamen</td>
+                <td><span class="param-tag tag-ldl">LDL ↓</span> <span class="param-tag tag-hba1c">HbA1c</span></td>
+                <td>Ballaststoffe + Alpha-Linolensäure</td>
+            </tr>
+            <tr>
+                <td>Blaubeeren</td>
+                <td><span class="param-tag tag-rdw">RDW</span></td>
+                <td>Anthocyane als Antioxidantien</td>
+            </tr>
+            <tr>
+                <td>Eier (Eigelb)</td>
+                <td><span class="param-tag tag-b12">B12</span></td>
+                <td>B12 + Cholin für Nerven & Blut</td>
+            </tr>
+            <tr>
+                <td>Brokkoli</td>
+                <td><span class="param-tag tag-rdw">RDW</span></td>
+                <td>Sulforaphan gegen oxidativen Stress</td>
+            </tr>
+            <tr>
+                <td>Kurkuma</td>
+                <td><span class="param-tag tag-rdw">RDW</span></td>
+                <td>Curcumin wirkt entzündungshemmend</td>
+            </tr>
+            <tr>
+                <td>Hülsenfrüchte</td>
+                <td><span class="param-tag tag-ldl">LDL ↓</span> <span class="param-tag tag-hba1c">HbA1c</span></td>
+                <td>Langsame Kohlenhydrate, viele Ballaststoffe</td>
+            </tr>
+            <tr>
+                <td>Olivenöl</td>
+                <td><span class="param-tag tag-hdl">HDL ↑</span> <span class="param-tag tag-ldl">LDL ↓</span></td>
+                <td>Einfach ungesättigte Fettsäuren</td>
+            </tr>
+            <tr>
+                <td>Paranüsse</td>
+                <td><span class="param-tag tag-hdl">HDL ↑</span></td>
+                <td>Selen + gesunde Fette</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- 2. ZUCKERFALLEN ERKENNEN -->
+    <div class="sub-section">2. Zuckerfallen erkennen</div>
+    
+    <div class="tip-box">
+        Bei HbA1c 5,7% (Prediabetes-Vorstufe) besonders auf versteckten Zucker achten!
+    </div>
+    
+    <ul class="sugar-list">
+        <li><strong>Fruchtsäfte</strong> — "natürlich" = konzentrierter Zucker, Ballaststoffe fehlen</li>
+        <li><strong>Fertig-Smoothies</strong> — oft mit Zucker & Fruchtkonzentrat gesüßt</li>
+        <li><strong>Müsliriegel</strong> — auch "gesunde" Varianten haben 20-30g Zucker pro Stück</li>
+        <li><strong>Tomatensauce</strong> — Fertigvarianten enthalten oft 10-15g Zucker pro 100g</li>
+        <li><strong>Sportgetränke</strong> — Elektrolyte ja, aber auch 20g Zucker pro Flasche</li>
+        <li><strong>Alkohol</strong> — besonders Bier & Sekt treiben Blutzucker hoch</li>
+        <li><strong>Trockenfrüchte</strong> — Datteln, Feigen: konzentrierter Fruchtzucker</li>
+        <li><strong>"Zuckerfreie" Produkte</strong> — często nur Austauschstoffe, Heißhunger bleibt</li>
+        <li><strong>Fruchtjoghurt</strong> — 15-20g Zucker pro Becher (Nature-Joghurt ist besser)</li>
+        <li><strong>Salatdressings</strong> — Balsamico-Creme & Honig-Senf-Dressings hidden sugar</li>
+    </ul>
+    
+    <!-- 3. OMEGA-3 QUELLEN & DOSIERUNG -->
+    <div class="sub-section">3. Omega-3 Quellen & Dosierung</div>
+    
+    <table class="food-table omega-table">
+        <thead>
+            <tr>
+                <th>Quelle</th>
+                <th>EPA+DHA<br>pro 100g</th>
+                <th>Empfehlung</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Lachs (wild)</td>
+                <td>2,3g</td>
+                <td>2× pro Woche</td>
+            </tr>
+            <tr>
+                <td>Makrele</td>
+                <td>2,5g</td>
+                <td>1-2× pro Woche</td>
+            </tr>
+            <tr>
+                <td>Hering</td>
+                <td>2,0g</td>
+                <td>1-2× pro Woche</td>
+            </tr>
+            <tr>
+                <td>Sardinen</td>
+                <td>1,5g</td>
+                <td>2× pro Woche</td>
+            </tr>
+            <tr>
+                <td>Forelle</td>
+                <td>1,0g</td>
+                <td>1× pro Woche</td>
+            </tr>
+            <tr>
+                <td>Leinsamen (geschrotet)</td>
+                <td>0,5g (ALA)</td>
+                <td>Täglich 1 EL</td>
+            </tr>
+            <tr>
+                <td>Walnüsse</td>
+                <td>0,5g (ALA)</td>
+                <td>Täglich 4-5 Stück</td>
+            </tr>
+            <tr>
+                <td>Algenöl</td>
+                <td>variabel</td>
+                <td>Für Veganer</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="tip-box">
+        Ziel: 2× pro Woche fetten Fisch (Lachs, Makrele, Sardinen) + tägliche Omega-3-Beilage (Leinsamen, Walnüsse)
+    </div>
+    
+    <!-- 4. ENTZÜNDUNGSHEMMENDE LEBENSMITTEL -->
+    <div class="sub-section">4. Entzündungshemmende Lebensmittel (Top 10 für RDW)</div>
+    
+    <ul class="anti-inflammatory-list">
+        <li><strong>Kurkuma</strong> — Curcumin mit Piperin (schwarzer Pfeffer)</li>
+        <li><strong>Ingwer</strong> — Gingerol wirkt antioxidant</li>
+        <li><strong>Knoblauch</strong> — Allicin gegen Entzündungen</li>
+        <li><strong>Blaubeeren</strong> — Anthocyane als Antioxidantien</li>
+        <li><strong>Himbeeren</strong> — hoher ORAC-Wert</li>
+        <li><strong>Grünkohl / Spinat</strong> — Vitamin K & E, Carotinoide</li>
+        <li><strong>Tomaten</strong> — Lycopin (bioverfügbarer wenn gekocht)</li>
+        <li><strong>Olivenöl (extra vergine)</strong> — Polyphenole & Oleocanthal</li>
+        <li><strong>Fetter Fisch</strong> — EPA & DHA direkt entzündungshemmend</li>
+        <li><strong>Grüner Tee</strong> — EGCG als starkes Antioxidans</li>
+    </ul>
+    
+    <!-- 5. PRAKTISCHE UMSETZUNG -->
+    <div class="sub-section">5. Praktische Umsetzung — Meal-Prep Grundregeln</div>
+    
+    <div class="meal-prep-grid">
+        <div class="meal-prep-box">
+            <div class="meal-prep-box-title">Typischer Tagesplan</div>
+            <div class="day-meal-example">
+                <div class="meal"><span class="meal-time">Frühstück:</span> Haferflocken + Beeren + Leinsamen</div>
+                <div class="meal"><span class="meal-time">Mittag:</span> Lachs/Forelle + Gemüse + Hülsenfrüchte</div>
+                <div class="meal"><span class="meal-time">Snack:</span> Paranüsse oder dunkle Schokolade (>70%)</div>
+                <div class="meal"><span class="meal-time">Abend:</span> Kurkuma-Ingwer-Suppe oder Salat + Olivenöl</div>
+            </div>
+        </div>
+        
+        <div class="meal-prep-box">
+            <div class="meal-prep-box-title">Meal-Prep Regeln</div>
+            <ul>
+                <li><strong>Wochenende:</strong> Lachs/Hähnchen vorkochen</li>
+                <li><strong>Vorschneiden:</strong> Gemüse für schnelle Mahlzeiten</li>
+                <li><strong>Salat-Basis:</strong> 1 großer Salat pro Tag</li>
+                <li><strong>Fette nicht vergessen:</strong> Olivenöl, Nüsse, Avocado zu jeder Mahlzeit</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DYNAMIC FILLER: Seite 3 - Ernährung -->
+    <!-- DYNAMIC_FILLER_PLACEHOLDER seite="3" max_items="3" -->
+
+</div>
+<div class="page-break"></div>
+
+<!-- ============================================
+     SEITE 4: SUPPLEMENT STRATEGIE + WOCHENPLAN
+     ============================================ -->
+<div class="page">
+    
+    <p class="connection-paragraph">
+        Mit der richtigen Ernährung als Basis, jetzt die gezielte Supplement-Unterstützung:
+    </p>
+    
+    <h2 class="section-title">
+        <span class="section-number">⑤</span> Supplement Strategie / Phasenplan
+    </h2>
+    
+    <div class="phase-container">
+        
+        <div class="phase-box">
+            <div class="phase-title">📦 Phase 1 (Woche 1-4): Basis-Einführung</div>
+            <div class="phase-content">
+                <div class="supplement-item">
+                    <span class="supplement-name">Omega-3 (Krill- oder Fischöl)</span>
+                    <span class="supplement-dose">2× 1000mg</span>
+                </div>
+                <div class="supplement-item">
+                    <span class="supplement-name">NAC (N-Acetyl-Cystein)</span>
+                    <span class="supplement-dose">1× 600mg</span>
+                </div>
+                <div class="supplement-item">
+                    <span class="supplement-name">Q10 (Coenzym Q10)</span>
+                    <span class="supplement-dose">1× 100mg</span>
+                </div>
+                <div class="supplement-item" style="color: #9ca3af; font-style: italic;">
+                    <span class="supplement-name">Einnahme: Morgens, nüchtern, 30min vor dem Frühstück</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="phase-box">
+            <div class="phase-title">📦 Phase 2 (Woche 5-8): Optimierung</div>
+            <div class="phase-content">
+                <div class="supplement-item" style="color: #9ca3af;">
+                    <span class="supplement-name">Phase 1 Supplemente weiterhin</span>
+                </div>
+                <div class="supplement-item">
+                    <span class="supplement-name">+ Chrom</span>
+                    <span class="supplement-dose">1× 200mcg</span>
+                </div>
+                <div class="supplement-item">
+                    <span class="supplement-name">+ Magnesium</span>
+                    <span class="supplement-dose">1× 400mg</span>
+                </div>
+                <div class="supplement-item" style="color: #9ca3af; font-style: italic;">
+                    <span class="supplement-name">Chrom: Mittags zum Essen | Magnesium: Abends zum Essen</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="phase-box">
+            <div class="phase-title">📦 Phase 3 (ab Woche 9): Erhaltung</div>
+            <div class="phase-content">
+                <div class="supplement-item" style="color: #9ca3af;">
+                    <span class="supplement-name">Erhaltungsdosen beibehalten, Laborwerte nach 8 Wochen prüfen</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <h2 class="section-title" style="margin-top: 15px;">
+        <span class="section-number">⑥</span> Wochenplan Empfehlung (Woche 1-6)
+    </h2>
+    
+    <p class="connection-paragraph" style="display: none;"></p>
+    
+    <div class="week-grid-container">
+        <div class="week-grid">
+            <div class="week-header supplement-col">Supplement</div>
+            <div class="week-header">W1</div>
+            <div class="week-header">W2</div>
+            <div class="week-header">W3</div>
+            <div class="week-header">W4</div>
+            <div class="week-header">W5</div>
+            <div class="week-header">W6</div>
+            
+            <div class="supplement-name-cell">Omega-3</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            
+            <div class="supplement-name-cell">NAC</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            
+            <div class="supplement-name-cell">Q10</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            
+            <div class="supplement-name-cell">Chrom</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+            
+            <div class="supplement-name-cell">Magnesium</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell pause">○</div>
+            <div class="week-cell active">●</div>
+            <div class="week-cell active">●</div>
+        </div>
+        <div class="week-legend">
+            ● = Einnahme-Tag | ○ = Pause / Start ausstehend
+        </div>
+    </div>
+
+    <!-- DYNAMIC FILLER: Seite 4 - Supplements -->
+    <!-- DYNAMIC_FILLER_PLACEHOLDER seite="4" max_items="3" -->
+
+</div>
+<div class="page-break"></div>
+
+<!-- ============================================
+     SEITE 5: TAGESPLAN + ZUSATZWERTE
+     ============================================ -->
+<div class="page">
+    
+    <p class="connection-paragraph">
+        Ihre tägliche Routine für die Umsetzung des Plans:
+    </p>
+    
+    <h2 class="section-title">
+        <span class="section-number">⑦</span> Tagesplan
+    </h2>
+    
+    <div class="day-plan-grid">
+        
+        <div class="day-slot">
+            <div class="day-icon">🌅</div>
+            <div class="day-title">Morgens</div>
+            <div class="day-time">nüchtern, 30min vor Frühstück</div>
+            <div class="day-content">
+                <div class="item">• Omega-3 (2 Kapseln)</div>
+                <div class="item">• NAC (1 Kapsel)</div>
+                <div class="item">• Q10 (1 Kapsel)</div>
+                <div class="phase-note">Alle Phasen</div>
+            </div>
+        </div>
+        
+        <div class="day-slot">
+            <div class="day-icon">☀️</div>
+            <div class="day-title">Mittags</div>
+            <div class="day-time">zum Essen</div>
+            <div class="day-content">
+                <div class="item">—</div>
+                <div class="phase-note">Phase 1: keine</div>
+                <div class="item" style="margin-top: 5px;">• Chrom (1× 200mcg)</div>
+                <div class="phase-note">Phase 2+: + Chrom</div>
+            </div>
+        </div>
+        
+        <div class="day-slot">
+            <div class="day-icon">🌙</div>
+            <div class="day-title">Abends</div>
+            <div class="day-time">zum Abendessen</div>
+            <div class="day-content">
+                <div class="item">—</div>
+                <div class="phase-note">Phase 1: keine</div>
+                <div class="item" style="margin-top: 5px;">• Magnesium (1× 400mg)</div>
+                <div class="phase-note">Phase 2+: + Magnesium</div>
+            </div>
+        </div>
+        
+        <div class="day-slot">
+            <div class="day-icon">🌑</div>
+            <div class="day-title">Nachts</div>
+            <div class="day-time">optional, vor Schlaf</div>
+            <div class="day-content">
+                <div class="item">—</div>
+                <div class="phase-note">Bei Schlafproblemen:</div>
+                <div class="item" style="margin-top: 5px;">• Melatonin (1-3mg)</div>
+                <div class="phase-note">30min vor Schlaf</div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- DYNAMIC FILLER: Seite 5 - Tagesplan -->
+    <!-- DYNAMIC_FILLER_PLACEHOLDER seite="5" max_items="3" -->
+
+    <h2 class="section-title" style="margin-top: 12px;">
+        <span class="section-number">⑧</span> Wichtige Werte im Auge behalten
+    </h2>
+    
+    <p class="connection-paragraph">
+        Diese Werte sollten Sie bei Ihrem nächsten Termin überprüfen lassen:
+    </p>
+    
+    <table class="additional-values-table">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Zielwert</th>
+                <th>Bemerkung</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Triglyceride</td>
+                <td>&lt; 150 mg/dl</td>
+                <td>Herzschutz</td>
+            </tr>
+            <tr>
+                <td>Homocystein</td>
+                <td>&lt; 10 µmol/l</td>
+                <td>Entzündungsmarker</td>
+            </tr>
+            <tr>
+                <td>Vitamin D</td>
+                <td>&gt; 30 ng/ml (optimal: 40-60)</td>
+                <td>Immunsystem</td>
+            </tr>
+            <tr>
+                <td>Ferritin</td>
+                <td>50-150 ng/ml</td>
+                <td>Eisenspeicher</td>
+            </tr>
+            <tr>
+                <td>TSH</td>
+                <td>0,5-2,5 mIU/l</td>
+                <td>Schilddrüsenfunktion</td>
+            </tr>
+            <tr>
+                <td>CRP (hs)</td>
+                <td>&lt; 1,0 mg/l</td>
+                <td>Stille Entzündungen</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p class="param-section-content" style="margin-top: 8px; font-size: 6pt; color: #9ca3af;">
+        Sprechen Sie mit Ihrem Arzt über diese Zusatzuntersuchungen. Nicht alle Werte sind im Standard-Labor enthalten.
+    </p>
+
+</div>
+<div class="page-break"></div>
+
+<!-- ============================================
+     SEITE 6: NÄCHSTER TERMIN + FOOTER
+     ============================================ -->
+<div class="page">
+    
+    <p class="connection-paragraph">
+        Mit diesem Plan sind Sie gut vorbereitet. Ihr nächster Termin zur Kontrolle:
+    </p>
+    
+    <h2 class="section-title">
+        <span class="section-number">⑨</span> Nächster Termin
+    </h2>
+    
+    <div class="appointment-box">
+        <div class="appointment-row">
+            <span class="appointment-icon">📅</span>
+            <span class="appointment-label">Wann:</span>
+            <span class="appointment-value">Donnerstag, 15. April 2026 um 10:30 Uhr</span>
+        </div>
+        
+        <div class="appointment-row">
+            <span class="appointment-icon">📍</span>
+            <span class="appointment-label">Wo:</span>
+            <span class="appointment-value">
+                {{ARZT_NAME}}<br>
+                {{ARZT_STRASSE}}<br>
+                {{ARZT_PLZ_ORT}}
+            </span>
+        </div>
+        
+        <div class="appointment-row">
+            <span class="appointment-icon">👨‍⚕️</span>
+            <span class="appointment-label">Bei:</span>
+            <span class="appointment-value">{{ARZT_NAME}} (Thrive 7)</span>
+        </div>
+        
+        <div class="appointment-goal">
+            <div class="appointment-row">
+                <span class="appointment-icon">🎯</span>
+                <span class="appointment-label">Ziel:</span>
+                <span class="appointment-value">Kontroll-Labor + Besprechung der ersten 4 Wochen mit dem Heilungsplan</span>
+            </div>
+        </div>
+        
+        <div class="appointment-prep">
+            <div class="appointment-prep-title">📋 Vorbereitung:</div>
+            <ul class="appointment-prep-list">
+                <li>Nüchtern zum Termin erscheinen (12h vorher nichts essen)</li>
+                <li>Alle bisherigen Laborbefunde mitbringen</li>
+                <li>Liste aktueller Beschwerden oder Veränderungen vorbereiten</li>
+                <li>Fragen an den Arzt notieren</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <div class="footer">
+        <p class="footer-version">Erstellt von: Lumen AI | Datum: {{BERICHT_DATUM}} | Version: 3.0</p>
+        <p class="footer-warning">⚠️ Dies ist ein Informationsplan, kein medizinisches Dokument. Konsultieren Sie immer Ihren Arzt.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
