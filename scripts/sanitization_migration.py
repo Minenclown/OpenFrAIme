@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 
-PROJECT_ROOT = Path("/home/lumen/projects/openfraime")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INSTANCE_ROOT = Path.home() / ".openfraime"
 
 # Files to migrate

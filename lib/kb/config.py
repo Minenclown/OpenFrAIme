@@ -267,7 +267,7 @@ class KBConfig:
         Resolves a human-friendly instance name or number to the internal instance ID.
         If no match is found, returns the original string.
         \"\"\"
-        registry_path = Path("/home/lumen/.openfraime_registry.json")
+        registry_path = Path.home() / ".openfraime_registry.json"
         if not registry_path.exists():
             return instance_id
 

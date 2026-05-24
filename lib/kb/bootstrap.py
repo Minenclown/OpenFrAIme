@@ -42,7 +42,7 @@ if __name__ == "__main__":
         prj = get_root()
     except ImportError:
         # Fallback for direct script run
-        prj = Path("/home/lumen/projects/openfraime")
+        prj = Path(__file__).resolve().parents[3]
     
     inst = Path.home() / ".openfraime"
     provision_state_files(prj, inst)

@@ -81,7 +81,7 @@ def main():
     cmd = [sys.executable, script_path] + args.args
     # If identity was provided, we might want to pass it to the script too
     if args.identity:
-        cmd.insert(1, args.identity)
+        cmd.append(args.identity)
         
     result = subprocess.run(cmd, capture_output=False)
     sys.exit(result.returncode)
