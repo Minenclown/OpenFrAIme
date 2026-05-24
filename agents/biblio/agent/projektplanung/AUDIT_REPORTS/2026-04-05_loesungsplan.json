@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-04-05T08:09:00Z",
+  "mode": "fullscan",
+  "auto_actions": [
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_DOCUMENTATION_PLAN.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_REVIEW.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_UEBERSICHT_ROH.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/LESSONS_LEARNED.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/META.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_01_ROH.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_02_PLAN.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_03_REVIEW.md", "reason": "Neue Workflow-Dokumentation"},
+    {"type": "index", "target": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_03_REVIEW_detail.md", "reason": "Neue Workflow-Dokumentation"}
+  ],
+  "lumen_decisions_needed": [],
+  "summary": "Alle 9 neuen Dateien automatisch indexiert. Keine Lumen-Entscheidungen nötig."
+}

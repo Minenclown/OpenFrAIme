@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-04-05T08:09:00Z",
+  "mode": "fullscan",
+  "force_fullscan": true,
+  "last_audit": "2026-04-04T15:36:59Z",
+  "files_checked_full": 952,
+  "new_files": [
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_DOCUMENTATION_PLAN.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_REVIEW.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/ERGEBNISSE/SYSTEM_UEBERSICHT_ROH.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/LESSONS_LEARNED.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/META.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_01_ROH.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_02_PLAN.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_03_REVIEW.md", "reason": "not_in_kb"},
+    {"path": "${HOME}/knowledge/library/Workflow_Referenzen/2026-04_SYSTEM_DOKUMENTATION/PHASEN/PHASE_03_REVIEW_detail.md", "reason": "not_in_kb"}
+  ],
+  "missing_files": [],
+  "path_conflicts": [],
+  "summary": "Fullscan: 952 Dateien geprüft. 9 neue Dateien (SYSTEM_DOKUMENTATION) → alle automatisch indexiert. 0 fehlende Dateien, 0 Pfad-Konflikte. Keine Lumen-Entscheidungen nötig."
+}

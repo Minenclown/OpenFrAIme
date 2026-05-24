@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-04-10T08:05:14.759504Z",
+  "auto_actions": [
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/.biblio_daily.log",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/.biblio_last_run.json",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/.fallback_check.log",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-06_loesungsplan.json",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-06_pruefbericht.json",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-07_loesungsplan.json",
+      "reason": "Neue Datei"
+    },
+    {
+      "type": "index",
+      "target": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-07_pruefbericht.json",
+      "reason": "Neue Datei"
+    }
+  ],
+  "lumen_decisions_needed": [],
+  "note": "Keine Lumen-Entscheidungen n\u00f6tig. Alle 40 'fehlenden' Eintr\u00e4ge sind via relative path (27) oder .openfraime paths (13) aufl\u00f6sbar."
+}

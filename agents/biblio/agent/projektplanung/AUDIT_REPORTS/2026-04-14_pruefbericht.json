@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-04-14T08:00:00Z",
+  "mode": "delta",
+  "last_audit": "2026-04-13T08:03:47Z",
+  "kb_stats": {
+    "total_files": 868,
+    "pdf": 497,
+    "md": 371
+  },
+  "library_stats": {
+    "total_files": 945,
+    "chroma_sections": 25337
+  },
+  "new_files": [],
+  "missing_files": [
+    {"kb_path": "${HOME}/kb_framework/library/... (367 entries with old paths)", "reason": "old_kb_framework_paths", "count": 367},
+    {"kb_path": "${OPENFRAIME_DATA_HOME}/kb/library/... (434 other entries)", "reason": "unknown", "count": 434}
+  ],
+  "path_conflicts": [],
+  "notes": [
+    "Delta scan: no files modified since last audit",
+    "Majority of KB entries (367) point to old ${HOME}/kb_framework/ path",
+    "These files were likely not migrated during system reorganization",
+    "All current library content appears to be properly indexed"
+  ],
+  "summary": "KB-Datenbank verwaist (367 alte Pfade). Delta-Scan zeigt keine neuen Änderungen."
+}

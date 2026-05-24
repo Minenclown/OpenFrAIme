@@ -1,0 +1,12 @@
+# OpenFrAIme Dependencies
+
+# Core Core
+# No external dependencies for the dispatcher/registry logic (Standard Library only)
+
+# Knowledge Base (KB) Framework
+chromadb>=0.4.0
+pypdf>=3.0.0
+sentence-transformers>=2.2.0
+
+# General Utilities
+# Add other dependencies here as they are discovered

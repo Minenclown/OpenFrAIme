@@ -1,0 +1,13 @@
+{
+  "project_name": "OpenFraime",
+  "version": "1.0.0",
+  "base_dir": "${HOME}/projects/openfraime",
+  "kb_config": {
+    "base_path": "${HOME}/.openfraime",
+    "db_path": "${OPENFRAIME_DATA_HOME}/library/biblio.db"
+  },
+  "agents": {
+    "default_home": "${OPENFRAIME_HOME}/agents"
+  },
+  "notes": "Template for configuration. Actual secrets must be in .env"
+}

@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-04-10T08:05:14.759504Z",
+  "mode": "delta",
+  "last_audit": "2026-04-05T08:09:00Z",
+  "files_checked": 956,
+  "new_files": [
+    {
+      "path": "${HOME}/knowledge/library/.biblio_daily.log",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/.biblio_last_run.json",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/.fallback_check.log",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-06_loesungsplan.json",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-06_pruefbericht.json",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-07_loesungsplan.json",
+      "reason": "not_in_kb"
+    },
+    {
+      "path": "${HOME}/knowledge/library/projektplanung/AUDIT_REPORTS/2026-04-07_pruefbericht.json",
+      "reason": "not_in_kb"
+    }
+  ],
+  "missing_files": [],
+  "path_conflicts": [],
+  "summary": "Delta-Scan: 956 Dateien gepr\u00fcft. 7 neue Dateien \u2192 alle indexiert. 40 'fehlende' sind relative-paths oder .openfraime-Dateien \u2192 existieren tats\u00e4chlich."
+}

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-04-14T08:00:00Z",
+  "auto_actions": [],
+  "lumen_decisions_needed": [
+    {
+      "type": "orphaned_kb_entries",
+      "severity": "high",
+      "description": "367 KB-Einträge zeigen auf alte kb_framework-Pfade",
+      "affected_entries": 367,
+      "paths": "${HOME}/kb_framework/library/...",
+      "suggestion": "Sollen diese Einträge (a) gelöscht werden, (b) auf neue Pfade aktualisiert werden, oder (c) als 'archiviert' markiert werden?"
+    },
+    {
+      "type": "orphaned_kb_entries",
+      "severity": "medium", 
+      "description": "434 weitere KB-Einträge existieren nicht auf Disk",
+      "affected_entries": 434,
+      "suggestion": "Bitte prüfen ob diese Dateien (a) versehentlich gelöscht wurden, (b) woanders hingezogen wurden, oder (c) aus der KB entfernt werden sollen."
+    }
+  ],
+  "summary": "Kein Delta-Änderungen. Aber: 801 KB-Einträge haben keine corresponding Dateien mehr. Lumen muss entscheiden wie damit umzugehen."
+}

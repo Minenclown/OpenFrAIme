@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-04-20T08:00:00Z",
+  "mode": "fullscan",
+  "agent": "biblio",
+  "auto_actions": [
+    {
+      "type": "index",
+      "target": "library/audit/install_sh_bug_report.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "5.5 KB"
+    },
+    {
+      "type": "index",
+      "target": "library/audit/installation_structure_analysis.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "8.4 KB"
+    },
+    {
+      "type": "index",
+      "target": "library/biblio/reports/weekly/weekly_kb_scan_2026-04-19.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "1.4 KB"
+    },
+    {
+      "type": "index",
+      "target": "library/indexes/README.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "1.3 KB"
+    },
+    {
+      "type": "index",
+      "target": "library/projektplanung/AGENTEN_STATUS_BOARD.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "15.4 KB"
+    },
+    {
+      "type": "index",
+      "target": "library/projektplanung/installation_fix_plan.md",
+      "reason": "Typ A: Neue Datei ohne KB-Eintrag",
+      "size": "12.6 KB"
+    }
+  ],
+  "lumen_decisions_needed": [],
+  "notes": [
+    "KB-Datenbank ist aktuell leer (0 indexed files)",
+    "6 Dateien in library/ sind bereit zur Indexierung",
+    "Installation wurde erfolgreich auf Symlink + venv umgestellt (ce51bf5)",
+    "Keine fehlenden Dateien oder Pfad-Konflikte gefunden"
+  ]
+}

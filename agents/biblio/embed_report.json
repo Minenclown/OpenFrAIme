@@ -1,0 +1,10 @@
+{
+  "total": 25337,
+  "successful": 25337,
+  "failed_count": 0,
+  "failed": [],
+  "elapsed_seconds": 540.8,
+  "sections_per_second": 46.9,
+  "chroma_db_size_mb": 68.8,
+  "collection_count": 25337
+}

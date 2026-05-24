@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-04-15T08:00:00Z",
+  "auto_actions": [],
+  "lumen_decisions_needed": [
+    {
+      "type": "kb_massive_mismatch",
+      "count": 803,
+      "description": "803 von 870 KB-Einträgen zeigen auf nicht-existente Dateipfade. Nur 67 KB-Einträge sind valide.",
+      "root_cause": "Die KB referenziert alte Pfade. Die Dateien wurden wahrscheinlich reorganisiert, aber die KB wurde nicht aktualisiert.",
+      "suggestion": "Systematische Re-Indexierung: Alle 903 tatsächlichen Library-Dateien neu indexieren in knowledge.db UND ChromaDB"
+    },
+    {
+      "type": "unindexed_files",
+      "count": 836,
+      "description": "836 tatsächliche Library-Dateien sind gar nicht in knowledge.db indexiert",
+      "suggestion": "Vollständiger Re-Index-Lauf erforderlich"
+    },
+    {
+      "type": "orphaned_kb_entries",
+      "count": 803,
+      "description": "Verwaiste KB-Einträge ohne zugehörige Dateien",
+      "suggestion": "KB-Einträge bereinigen (Löschen der verwaisten Einträge aus knowledge.db)"
+    }
+  ],
+  "notes": [
+    "Dies ist ein chronisches Problem seit mindestens 2026-04-12",
+    "KB wurde offenbar nicht korrekt migriert als Dateisystem reorganisiert wurde",
+    "knowledge.db und ChromaDB sind inkonsistent - nur 67 gemeinsame Einträge existieren",
+    "ChromaDB hat 804 file_ids, aber nur ~67 davon stimmen mit knowledge.db und tatsächlichen Dateien überein"
+  ],
+  "summary": "Massive KB-Inkonsistenz. Lumen muss über Re-Indexierungsstrategie entscheiden."
+}

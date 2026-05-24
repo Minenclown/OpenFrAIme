@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-04-20T08:00:00Z",
+  "mode": "fullscan",
+  "agent": "biblio",
+  "new_files": [
+    {
+      "path": "library/audit/install_sh_bug_report.md",
+      "size_bytes": 5589,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    },
+    {
+      "path": "library/audit/installation_structure_analysis.md",
+      "size_bytes": 8452,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    },
+    {
+      "path": "library/biblio/reports/weekly/weekly_kb_scan_2026-04-19.md",
+      "size_bytes": 1413,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    },
+    {
+      "path": "library/indexes/README.md",
+      "size_bytes": 1354,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    },
+    {
+      "path": "library/projektplanung/AGENTEN_STATUS_BOARD.md",
+      "size_bytes": 15412,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    },
+    {
+      "path": "library/projektplanung/installation_fix_plan.md",
+      "size_bytes": 12635,
+      "reason": "not_in_kb",
+      "suggested_action": "index"
+    }
+  ],
+  "missing_files": [],
+  "path_conflicts": [],
+  "summary": {
+    "library_files_total": 6,
+    "kb_indexed_files": 0,
+    "orphan_type_a": 6,
+    "orphan_type_b": 0,
+    "orphan_type_c": 0,
+    "status": "healthy_but_empty_kb"
+  }
+}
